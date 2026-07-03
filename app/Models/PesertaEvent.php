@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PesertaEvent extends Model
+{
+    use HasFactory;
+
+    protected $table = 'peserta_event';
+
+    protected $fillable = [
+        'id_event',
+        'id_pendaftaran',
+        'nama_peserta',
+        'gender',
+        'usia',
+        'kategori',
+        'ukuran_jersey',
+        'waktu_daftar',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'waktu_daftar' => 'datetime',
+            'usia' => 'integer',
+        ];
+    }
+
+    public function event()
+    {
+        return $this->belongsTo(Event::class, 'id_event');
+    }
+}
